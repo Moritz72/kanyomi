@@ -1,0 +1,78 @@
+[project]
+name = "kanyomi"
+version = "0.1.0"
+requires-python = ">=3.15"
+description = "A quiz for Japanese word reading."
+readme = "README.md"
+authors = [{ name = "Moritz Eckert", email = "MoritzEckert@web.de" }]
+license = { text = "MIT" }
+keywords = ["japanese", "kanji"]
+dependencies = [
+    "fastapi>=0.138.0",
+    "fastapi-cli>=0.0.15",
+    "fugashi[unidic-lite]>=1.0.0",
+    "pdfplumber>=0.11.0",
+    "pydantic>=2.0.0",
+    "regex>=2026.11.9",
+    "SQLAlchemy>=2.0.0",
+    "uvicorn>=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/Moritz72/kanyomi"
+Repository = "https://github.com/Moritz72/kanyomi"
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.14",
+    "ty>=0.0.50",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["kanyomi*"]
+
+[tool.setuptools.package-data]
+mypackage = ["data/*.json"]
+
+[tool.ruff]
+src = ["src"]
+target-version = "py315"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["kanyomi"]
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+unfixable = []
+select = ["ALL"]
+ignore = [
+    "D100",    # module docstring
+    "D104",    # package docstring
+    "D203",    # blank line before class
+    "D212",    # multi line summary first line
+    "TC001",   # move into type-checking block
+    "TC002",   # move into type-checking block
+    "TC003",   # move into type-checking block
+    "COM812",  # trailing comma
+    "CPY",     # copyright
+]
+
+[tool.ty]
+rules = { all = "error" }
+
+[tool.fastapi]
+entrypoint = "scripts.run_app:app"
